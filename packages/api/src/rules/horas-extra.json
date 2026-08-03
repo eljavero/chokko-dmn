@@ -1,0 +1,119 @@
+{
+  "id": "_horas-extra",
+  "name": "horas-extra",
+  "namespace": "https://kie.apache.org/dmn/horas-extra",
+  "inputs": [
+    {
+      "name": "Salario Por Hora",
+      "typeRef": "number"
+    },
+    {
+      "name": "Horas Extra Semana",
+      "typeRef": "number"
+    }
+  ],
+  "bkms": [],
+  "decisions": [
+    {
+      "id": "_dMontoHE",
+      "name": "Monto Horas Extra",
+      "requires": [
+        "Salario Por Hora",
+        "Horas Extra Semana"
+      ],
+      "logic": {
+        "type": "literalExpression",
+        "expression": {
+          "type": "Conditional",
+          "condition": {
+            "type": "BinaryOp",
+            "op": "<=",
+            "left": {
+              "type": "Name",
+              "name": "Horas Extra Semana"
+            },
+            "right": {
+              "type": "Number",
+              "value": 9
+            }
+          },
+          "then": {
+            "type": "BinaryOp",
+            "op": "*",
+            "left": {
+              "type": "BinaryOp",
+              "op": "*",
+              "left": {
+                "type": "Name",
+                "name": "Horas Extra Semana"
+              },
+              "right": {
+                "type": "Name",
+                "name": "Salario Por Hora"
+              }
+            },
+            "right": {
+              "type": "Number",
+              "value": 2
+            }
+          },
+          "else": {
+            "type": "BinaryOp",
+            "op": "+",
+            "left": {
+              "type": "BinaryOp",
+              "op": "*",
+              "left": {
+                "type": "BinaryOp",
+                "op": "*",
+                "left": {
+                  "type": "Number",
+                  "value": 9
+                },
+                "right": {
+                  "type": "Name",
+                  "name": "Salario Por Hora"
+                }
+              },
+              "right": {
+                "type": "Number",
+                "value": 2
+              }
+            },
+            "right": {
+              "type": "BinaryOp",
+              "op": "*",
+              "left": {
+                "type": "BinaryOp",
+                "op": "*",
+                "left": {
+                  "type": "BinaryOp",
+                  "op": "-",
+                  "left": {
+                    "type": "Name",
+                    "name": "Horas Extra Semana"
+                  },
+                  "right": {
+                    "type": "Number",
+                    "value": 9
+                  }
+                },
+                "right": {
+                  "type": "Name",
+                  "name": "Salario Por Hora"
+                }
+              },
+              "right": {
+                "type": "Number",
+                "value": 3
+              }
+            }
+          }
+        }
+      }
+    }
+  ],
+  "evaluationOrder": [
+    "Monto Horas Extra"
+  ]
+}

@@ -1,0 +1,301 @@
+{
+  "id": "_analisis-bono",
+  "name": "analisis-bono",
+  "namespace": "https://kie.apache.org/dmn/analisis-bono",
+  "inputs": [
+    {
+      "name": "Sueldo Base",
+      "typeRef": "number"
+    },
+    {
+      "name": "Bono",
+      "typeRef": "number"
+    }
+  ],
+  "bkms": [
+    {
+      "id": "_bkmISR",
+      "name": "ISR Mensual",
+      "parameters": [
+        "Ingreso Gravable"
+      ],
+      "logic": {
+        "type": "literalExpression",
+        "expression": {
+          "type": "Conditional",
+          "condition": {
+            "type": "BinaryOp",
+            "op": "<=",
+            "left": {
+              "type": "Name",
+              "name": "Ingreso Gravable"
+            },
+            "right": {
+              "type": "Number",
+              "value": 7142
+            }
+          },
+          "then": {
+            "type": "BinaryOp",
+            "op": "*",
+            "left": {
+              "type": "Name",
+              "name": "Ingreso Gravable"
+            },
+            "right": {
+              "type": "Number",
+              "value": 0.0192
+            }
+          },
+          "else": {
+            "type": "Conditional",
+            "condition": {
+              "type": "BinaryOp",
+              "op": "<=",
+              "left": {
+                "type": "Name",
+                "name": "Ingreso Gravable"
+              },
+              "right": {
+                "type": "Number",
+                "value": 60583
+              }
+            },
+            "then": {
+              "type": "BinaryOp",
+              "op": "-",
+              "left": {
+                "type": "BinaryOp",
+                "op": "*",
+                "left": {
+                  "type": "Name",
+                  "name": "Ingreso Gravable"
+                },
+                "right": {
+                  "type": "Number",
+                  "value": 0.064
+                }
+              },
+              "right": {
+                "type": "Number",
+                "value": 259.31
+              }
+            },
+            "else": {
+              "type": "BinaryOp",
+              "op": "-",
+              "left": {
+                "type": "BinaryOp",
+                "op": "*",
+                "left": {
+                  "type": "Name",
+                  "name": "Ingreso Gravable"
+                },
+                "right": {
+                  "type": "Number",
+                  "value": 0.1088
+                }
+              },
+              "right": {
+                "type": "Number",
+                "value": 2966.91
+              }
+            }
+          }
+        }
+      }
+    }
+  ],
+  "decisions": [
+    {
+      "id": "_dISRBase",
+      "name": "ISR sin Bono",
+      "requires": [
+        "Sueldo Base"
+      ],
+      "logic": {
+        "type": "invocation",
+        "bkmName": "ISR Mensual",
+        "bindings": [
+          {
+            "paramName": "Ingreso Gravable",
+            "expr": {
+              "type": "Name",
+              "name": "Sueldo Base"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "_dISRBono",
+      "name": "ISR con Bono",
+      "requires": [
+        "Sueldo Base",
+        "Bono"
+      ],
+      "logic": {
+        "type": "invocation",
+        "bkmName": "ISR Mensual",
+        "bindings": [
+          {
+            "paramName": "Ingreso Gravable",
+            "expr": {
+              "type": "BinaryOp",
+              "op": "+",
+              "left": {
+                "type": "Name",
+                "name": "Sueldo Base"
+              },
+              "right": {
+                "type": "Name",
+                "name": "Bono"
+              }
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "_dImpacto",
+      "name": "Impacto Fiscal del Bono",
+      "requires": [
+        "ISR sin Bono",
+        "ISR con Bono"
+      ],
+      "logic": {
+        "type": "literalExpression",
+        "expression": {
+          "type": "BinaryOp",
+          "op": "-",
+          "left": {
+            "type": "Name",
+            "name": "ISR con Bono"
+          },
+          "right": {
+            "type": "Name",
+            "name": "ISR sin Bono"
+          }
+        }
+      }
+    },
+    {
+      "id": "_dPct",
+      "name": "Porcentaje Fiscal",
+      "requires": [
+        "Bono",
+        "Impacto Fiscal del Bono"
+      ],
+      "logic": {
+        "type": "literalExpression",
+        "expression": {
+          "type": "BinaryOp",
+          "op": "*",
+          "left": {
+            "type": "BinaryOp",
+            "op": "/",
+            "left": {
+              "type": "Name",
+              "name": "Impacto Fiscal del Bono"
+            },
+            "right": {
+              "type": "Name",
+              "name": "Bono"
+            }
+          },
+          "right": {
+            "type": "Number",
+            "value": 100
+          }
+        }
+      }
+    },
+    {
+      "id": "_dResumen",
+      "name": "Analisis Bono",
+      "requires": [
+        "Sueldo Base",
+        "Bono",
+        "ISR sin Bono",
+        "ISR con Bono",
+        "Impacto Fiscal del Bono",
+        "Porcentaje Fiscal"
+      ],
+      "logic": {
+        "type": "literalExpression",
+        "expression": {
+          "type": "Context",
+          "entries": [
+            {
+              "key": "NetoSinBono",
+              "value": {
+                "type": "BinaryOp",
+                "op": "-",
+                "left": {
+                  "type": "Name",
+                  "name": "Sueldo Base"
+                },
+                "right": {
+                  "type": "Name",
+                  "name": "ISR sin Bono"
+                }
+              }
+            },
+            {
+              "key": "NetoConBono",
+              "value": {
+                "type": "BinaryOp",
+                "op": "-",
+                "left": {
+                  "type": "BinaryOp",
+                  "op": "+",
+                  "left": {
+                    "type": "Name",
+                    "name": "Sueldo Base"
+                  },
+                  "right": {
+                    "type": "Name",
+                    "name": "Bono"
+                  }
+                },
+                "right": {
+                  "type": "Name",
+                  "name": "ISR con Bono"
+                }
+              }
+            },
+            {
+              "key": "BonoNeto",
+              "value": {
+                "type": "BinaryOp",
+                "op": "-",
+                "left": {
+                  "type": "Name",
+                  "name": "Bono"
+                },
+                "right": {
+                  "type": "Name",
+                  "name": "Impacto Fiscal del Bono"
+                }
+              }
+            },
+            {
+              "key": "PorcentajeFiscal",
+              "value": {
+                "type": "Name",
+                "name": "Porcentaje Fiscal"
+              }
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "evaluationOrder": [
+    "ISR sin Bono",
+    "ISR con Bono",
+    "Impacto Fiscal del Bono",
+    "Porcentaje Fiscal",
+    "Analisis Bono"
+  ]
+}

@@ -1,0 +1,28 @@
+{
+  "name": "chokko-dmn",
+  "private": true,
+  "version": "1.0.0",
+  "description": "Motor de Business Rules / Decision Management basado en modelos DMN, sin dependencia de un runtime de terceros (Drools/Kogito) en ejecucion. Modelado con Apache KIE DMN Editor, compilado y ejecutado con Node.js, desplegado como serverless en AWS.",
+  "workspaces": [
+    "packages/*"
+  ],
+  "scripts": {
+    "build": "npm run build --workspace=@chokko-dmn/feel-core && npm run build --workspace=@chokko-dmn/dmn-parser && npm run build --workspace=@chokko-dmn/dmn-compiler && npm run build --workspace=@chokko-dmn/rules-runtime && npm run build --workspace=@chokko-dmn/api",
+    "compile": "node scripts/compile-dmns.js",
+    "eval": "node scripts/eval-dmn.js",
+    "eval:discount-rule": "node scripts/eval-dmn.js discount-rule",
+    "eval:isr-mensual": "node scripts/eval-dmn.js isr-mensual",
+    "eval:prima-vacacional": "node scripts/eval-dmn.js prima-vacacional",
+    "eval:salario-imss": "node scripts/eval-dmn.js salario-imss",
+    "eval:horas-extra": "node scripts/eval-dmn.js horas-extra",
+    "eval:nomina-base": "node scripts/eval-dmn.js nomina-base",
+    "eval:resumen-nomina": "node scripts/eval-dmn.js resumen-nomina",
+    "eval:analisis-bono": "node scripts/eval-dmn.js analisis-bono",
+    "start:local": "npm run start:local --workspace=@chokko-dmn/api",
+    "synth": "npm run synth --workspace=@chokko-dmn/api",
+    "deploy": "npm run deploy --workspace=@chokko-dmn/api"
+  },
+  "devDependencies": {
+    "typescript": "^5.6.2"
+  }
+}

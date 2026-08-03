@@ -1,0 +1,385 @@
+{
+  "id": "_nomina-base",
+  "name": "nomina-base",
+  "namespace": "https://kie.apache.org/dmn/nomina-base",
+  "inputs": [
+    {
+      "name": "Salario Diario",
+      "typeRef": "number"
+    },
+    {
+      "name": "Anios de Servicio",
+      "typeRef": "number"
+    }
+  ],
+  "bkms": [
+    {
+      "id": "_bkmDiasVac",
+      "name": "Dias Vacaciones por Anios",
+      "parameters": [
+        "Anios de Servicio"
+      ],
+      "logic": {
+        "type": "decisionTable",
+        "hitPolicy": "FIRST",
+        "inputs": [
+          {
+            "name": "Anios de Servicio",
+            "expression": {
+              "type": "Name",
+              "name": "Anios de Servicio"
+            }
+          }
+        ],
+        "outputs": [
+          {
+            "name": "Dias Vacaciones por Anios"
+          }
+        ],
+        "rules": [
+          {
+            "id": "_dv_r1",
+            "conditions": [
+              [
+                {
+                  "type": "Equals",
+                  "expr": {
+                    "type": "Number",
+                    "value": 1
+                  }
+                }
+              ]
+            ],
+            "outputs": {
+              "Dias Vacaciones por Anios": {
+                "type": "Number",
+                "value": 12
+              }
+            }
+          },
+          {
+            "id": "_dv_r2",
+            "conditions": [
+              [
+                {
+                  "type": "Equals",
+                  "expr": {
+                    "type": "Number",
+                    "value": 2
+                  }
+                }
+              ]
+            ],
+            "outputs": {
+              "Dias Vacaciones por Anios": {
+                "type": "Number",
+                "value": 14
+              }
+            }
+          },
+          {
+            "id": "_dv_r3",
+            "conditions": [
+              [
+                {
+                  "type": "Equals",
+                  "expr": {
+                    "type": "Number",
+                    "value": 3
+                  }
+                }
+              ]
+            ],
+            "outputs": {
+              "Dias Vacaciones por Anios": {
+                "type": "Number",
+                "value": 16
+              }
+            }
+          },
+          {
+            "id": "_dv_r4",
+            "conditions": [
+              [
+                {
+                  "type": "Equals",
+                  "expr": {
+                    "type": "Number",
+                    "value": 4
+                  }
+                }
+              ]
+            ],
+            "outputs": {
+              "Dias Vacaciones por Anios": {
+                "type": "Number",
+                "value": 18
+              }
+            }
+          },
+          {
+            "id": "_dv_r5",
+            "conditions": [
+              [
+                {
+                  "type": "Range",
+                  "lowClosed": true,
+                  "low": {
+                    "type": "Number",
+                    "value": 5
+                  },
+                  "highClosed": true,
+                  "high": {
+                    "type": "Number",
+                    "value": 9
+                  }
+                }
+              ]
+            ],
+            "outputs": {
+              "Dias Vacaciones por Anios": {
+                "type": "Number",
+                "value": 20
+              }
+            }
+          },
+          {
+            "id": "_dv_r6",
+            "conditions": [
+              [
+                {
+                  "type": "Range",
+                  "lowClosed": true,
+                  "low": {
+                    "type": "Number",
+                    "value": 10
+                  },
+                  "highClosed": true,
+                  "high": {
+                    "type": "Number",
+                    "value": 14
+                  }
+                }
+              ]
+            ],
+            "outputs": {
+              "Dias Vacaciones por Anios": {
+                "type": "Number",
+                "value": 22
+              }
+            }
+          },
+          {
+            "id": "_dv_r7",
+            "conditions": [
+              [
+                {
+                  "type": "Range",
+                  "lowClosed": true,
+                  "low": {
+                    "type": "Number",
+                    "value": 15
+                  },
+                  "highClosed": true,
+                  "high": {
+                    "type": "Number",
+                    "value": 19
+                  }
+                }
+              ]
+            ],
+            "outputs": {
+              "Dias Vacaciones por Anios": {
+                "type": "Number",
+                "value": 24
+              }
+            }
+          },
+          {
+            "id": "_dv_r8",
+            "conditions": [
+              [
+                {
+                  "type": "Range",
+                  "lowClosed": true,
+                  "low": {
+                    "type": "Number",
+                    "value": 20
+                  },
+                  "highClosed": true,
+                  "high": {
+                    "type": "Number",
+                    "value": 24
+                  }
+                }
+              ]
+            ],
+            "outputs": {
+              "Dias Vacaciones por Anios": {
+                "type": "Number",
+                "value": 26
+              }
+            }
+          },
+          {
+            "id": "_dv_r9",
+            "conditions": [
+              [
+                {
+                  "type": "Compare",
+                  "op": ">=",
+                  "expr": {
+                    "type": "Number",
+                    "value": 25
+                  }
+                }
+              ]
+            ],
+            "outputs": {
+              "Dias Vacaciones por Anios": {
+                "type": "Number",
+                "value": 28
+              }
+            }
+          }
+        ]
+      }
+    }
+  ],
+  "decisions": [
+    {
+      "id": "_dDiasVac",
+      "name": "Dias de Vacaciones",
+      "requires": [
+        "Anios de Servicio"
+      ],
+      "logic": {
+        "type": "invocation",
+        "bkmName": "Dias Vacaciones por Anios",
+        "bindings": [
+          {
+            "paramName": "Anios de Servicio",
+            "expr": {
+              "type": "Name",
+              "name": "Anios de Servicio"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "_dPrima",
+      "name": "Prima Vacacional",
+      "requires": [
+        "Salario Diario",
+        "Dias de Vacaciones"
+      ],
+      "logic": {
+        "type": "literalExpression",
+        "expression": {
+          "type": "BinaryOp",
+          "op": "*",
+          "left": {
+            "type": "BinaryOp",
+            "op": "*",
+            "left": {
+              "type": "Name",
+              "name": "Dias de Vacaciones"
+            },
+            "right": {
+              "type": "Number",
+              "value": 0.25
+            }
+          },
+          "right": {
+            "type": "Name",
+            "name": "Salario Diario"
+          }
+        }
+      }
+    },
+    {
+      "id": "_dFI",
+      "name": "Factor de Integracion",
+      "requires": [
+        "Dias de Vacaciones"
+      ],
+      "logic": {
+        "type": "literalExpression",
+        "expression": {
+          "type": "BinaryOp",
+          "op": "+",
+          "left": {
+            "type": "BinaryOp",
+            "op": "+",
+            "left": {
+              "type": "Number",
+              "value": 1
+            },
+            "right": {
+              "type": "BinaryOp",
+              "op": "/",
+              "left": {
+                "type": "Number",
+                "value": 15
+              },
+              "right": {
+                "type": "Number",
+                "value": 365
+              }
+            }
+          },
+          "right": {
+            "type": "BinaryOp",
+            "op": "/",
+            "left": {
+              "type": "BinaryOp",
+              "op": "*",
+              "left": {
+                "type": "Name",
+                "name": "Dias de Vacaciones"
+              },
+              "right": {
+                "type": "Number",
+                "value": 0.25
+              }
+            },
+            "right": {
+              "type": "Number",
+              "value": 365
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "_dSBC",
+      "name": "SBC",
+      "requires": [
+        "Salario Diario",
+        "Factor de Integracion"
+      ],
+      "logic": {
+        "type": "literalExpression",
+        "expression": {
+          "type": "BinaryOp",
+          "op": "*",
+          "left": {
+            "type": "Name",
+            "name": "Salario Diario"
+          },
+          "right": {
+            "type": "Name",
+            "name": "Factor de Integracion"
+          }
+        }
+      }
+    }
+  ],
+  "evaluationOrder": [
+    "Dias de Vacaciones",
+    "Prima Vacacional",
+    "Factor de Integracion",
+    "SBC"
+  ]
+}

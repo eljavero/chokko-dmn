@@ -1,0 +1,21 @@
+{
+  "name": "@chokko-dmn/dmn-compiler",
+  "version": "1.0.0",
+  "private": true,
+  "main": "dist/index.js",
+  "types": "dist/index.d.ts",
+  "bin": {
+    "dmn-compile": "dist/cli.js"
+  },
+  "scripts": {
+    "build": "tsc -p tsconfig.json"
+  },
+  "dependencies": {
+    "@chokko-dmn/dmn-parser": "*",
+    "@chokko-dmn/feel-core": "*"
+  },
+  "devDependencies": {
+    "typescript": "^5.6.2",
+    "@types/node": "^20.16.0"
+  }
+}

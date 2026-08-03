@@ -1,0 +1,109 @@
+{
+  "id": "_isr-mensual",
+  "name": "isr-mensual",
+  "namespace": "https://kie.apache.org/dmn/isr-mensual",
+  "inputs": [
+    {
+      "name": "Ingreso Gravable",
+      "typeRef": "number"
+    }
+  ],
+  "bkms": [],
+  "decisions": [
+    {
+      "id": "_dISR",
+      "name": "ISR",
+      "requires": [
+        "Ingreso Gravable"
+      ],
+      "logic": {
+        "type": "literalExpression",
+        "expression": {
+          "type": "Conditional",
+          "condition": {
+            "type": "BinaryOp",
+            "op": "<=",
+            "left": {
+              "type": "Name",
+              "name": "Ingreso Gravable"
+            },
+            "right": {
+              "type": "Number",
+              "value": 7142
+            }
+          },
+          "then": {
+            "type": "BinaryOp",
+            "op": "*",
+            "left": {
+              "type": "Name",
+              "name": "Ingreso Gravable"
+            },
+            "right": {
+              "type": "Number",
+              "value": 0.0192
+            }
+          },
+          "else": {
+            "type": "Conditional",
+            "condition": {
+              "type": "BinaryOp",
+              "op": "<=",
+              "left": {
+                "type": "Name",
+                "name": "Ingreso Gravable"
+              },
+              "right": {
+                "type": "Number",
+                "value": 60583
+              }
+            },
+            "then": {
+              "type": "BinaryOp",
+              "op": "-",
+              "left": {
+                "type": "BinaryOp",
+                "op": "*",
+                "left": {
+                  "type": "Name",
+                  "name": "Ingreso Gravable"
+                },
+                "right": {
+                  "type": "Number",
+                  "value": 0.064
+                }
+              },
+              "right": {
+                "type": "Number",
+                "value": 259.31
+              }
+            },
+            "else": {
+              "type": "BinaryOp",
+              "op": "-",
+              "left": {
+                "type": "BinaryOp",
+                "op": "*",
+                "left": {
+                  "type": "Name",
+                  "name": "Ingreso Gravable"
+                },
+                "right": {
+                  "type": "Number",
+                  "value": 0.1088
+                }
+              },
+              "right": {
+                "type": "Number",
+                "value": 2966.91
+              }
+            }
+          }
+        }
+      }
+    }
+  ],
+  "evaluationOrder": [
+    "ISR"
+  ]
+}

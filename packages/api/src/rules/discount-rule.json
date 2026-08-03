@@ -1,0 +1,340 @@
+{
+  "id": "_example-discount",
+  "name": "example",
+  "namespace": "https://kie.apache.org/dmn/example",
+  "inputs": [
+    {
+      "name": "Customer Status",
+      "typeRef": "string"
+    },
+    {
+      "name": "Order Size",
+      "typeRef": "number"
+    }
+  ],
+  "decisions": [
+    {
+      "id": "_dDiscount",
+      "name": "Discount",
+      "requires": [
+        "Customer Status",
+        "Order Size"
+      ],
+      "logic": {
+        "type": "decisionTable",
+        "hitPolicy": "UNIQUE",
+        "inputs": [
+          {
+            "name": "Customer Status",
+            "expression": {
+              "type": "Name",
+              "name": "Customer Status"
+            }
+          },
+          {
+            "name": "Order Size",
+            "expression": {
+              "type": "Name",
+              "name": "Order Size"
+            }
+          }
+        ],
+        "outputs": [
+          {
+            "name": "Discount"
+          }
+        ],
+        "rules": [
+          {
+            "id": "_r1",
+            "conditions": [
+              [
+                {
+                  "type": "Equals",
+                  "expr": {
+                    "type": "String",
+                    "value": "Bronze"
+                  }
+                }
+              ],
+              [
+                {
+                  "type": "Compare",
+                  "op": "<",
+                  "expr": {
+                    "type": "Number",
+                    "value": 100
+                  }
+                }
+              ]
+            ],
+            "outputs": {
+              "Discount": {
+                "type": "Number",
+                "value": 0
+              }
+            }
+          },
+          {
+            "id": "_r2",
+            "conditions": [
+              [
+                {
+                  "type": "Equals",
+                  "expr": {
+                    "type": "String",
+                    "value": "Bronze"
+                  }
+                }
+              ],
+              [
+                {
+                  "type": "Range",
+                  "lowClosed": true,
+                  "low": {
+                    "type": "Number",
+                    "value": 100
+                  },
+                  "highClosed": true,
+                  "high": {
+                    "type": "Number",
+                    "value": 500
+                  }
+                }
+              ]
+            ],
+            "outputs": {
+              "Discount": {
+                "type": "Number",
+                "value": 5
+              }
+            }
+          },
+          {
+            "id": "_r3",
+            "conditions": [
+              [
+                {
+                  "type": "Equals",
+                  "expr": {
+                    "type": "String",
+                    "value": "Bronze"
+                  }
+                }
+              ],
+              [
+                {
+                  "type": "Compare",
+                  "op": ">",
+                  "expr": {
+                    "type": "Number",
+                    "value": 500
+                  }
+                }
+              ]
+            ],
+            "outputs": {
+              "Discount": {
+                "type": "Number",
+                "value": 10
+              }
+            }
+          },
+          {
+            "id": "_r4",
+            "conditions": [
+              [
+                {
+                  "type": "Equals",
+                  "expr": {
+                    "type": "String",
+                    "value": "Silver"
+                  }
+                }
+              ],
+              [
+                {
+                  "type": "Compare",
+                  "op": "<",
+                  "expr": {
+                    "type": "Number",
+                    "value": 100
+                  }
+                }
+              ]
+            ],
+            "outputs": {
+              "Discount": {
+                "type": "Number",
+                "value": 5
+              }
+            }
+          },
+          {
+            "id": "_r5",
+            "conditions": [
+              [
+                {
+                  "type": "Equals",
+                  "expr": {
+                    "type": "String",
+                    "value": "Silver"
+                  }
+                }
+              ],
+              [
+                {
+                  "type": "Range",
+                  "lowClosed": true,
+                  "low": {
+                    "type": "Number",
+                    "value": 100
+                  },
+                  "highClosed": true,
+                  "high": {
+                    "type": "Number",
+                    "value": 500
+                  }
+                }
+              ]
+            ],
+            "outputs": {
+              "Discount": {
+                "type": "Number",
+                "value": 10
+              }
+            }
+          },
+          {
+            "id": "_r6",
+            "conditions": [
+              [
+                {
+                  "type": "Equals",
+                  "expr": {
+                    "type": "String",
+                    "value": "Silver"
+                  }
+                }
+              ],
+              [
+                {
+                  "type": "Compare",
+                  "op": ">",
+                  "expr": {
+                    "type": "Number",
+                    "value": 500
+                  }
+                }
+              ]
+            ],
+            "outputs": {
+              "Discount": {
+                "type": "Number",
+                "value": 15
+              }
+            }
+          },
+          {
+            "id": "_r7",
+            "conditions": [
+              [
+                {
+                  "type": "Equals",
+                  "expr": {
+                    "type": "String",
+                    "value": "Gold"
+                  }
+                }
+              ],
+              [
+                {
+                  "type": "Compare",
+                  "op": "<",
+                  "expr": {
+                    "type": "Number",
+                    "value": 100
+                  }
+                }
+              ]
+            ],
+            "outputs": {
+              "Discount": {
+                "type": "Number",
+                "value": 10
+              }
+            }
+          },
+          {
+            "id": "_r8",
+            "conditions": [
+              [
+                {
+                  "type": "Equals",
+                  "expr": {
+                    "type": "String",
+                    "value": "Gold"
+                  }
+                }
+              ],
+              [
+                {
+                  "type": "Range",
+                  "lowClosed": true,
+                  "low": {
+                    "type": "Number",
+                    "value": 100
+                  },
+                  "highClosed": true,
+                  "high": {
+                    "type": "Number",
+                    "value": 500
+                  }
+                }
+              ]
+            ],
+            "outputs": {
+              "Discount": {
+                "type": "Number",
+                "value": 15
+              }
+            }
+          },
+          {
+            "id": "_r9",
+            "conditions": [
+              [
+                {
+                  "type": "Equals",
+                  "expr": {
+                    "type": "String",
+                    "value": "Gold"
+                  }
+                }
+              ],
+              [
+                {
+                  "type": "Compare",
+                  "op": ">",
+                  "expr": {
+                    "type": "Number",
+                    "value": 500
+                  }
+                }
+              ]
+            ],
+            "outputs": {
+              "Discount": {
+                "type": "Number",
+                "value": 20
+              }
+            }
+          }
+        ]
+      }
+    }
+  ],
+  "evaluationOrder": [
+    "Discount"
+  ]
+}
